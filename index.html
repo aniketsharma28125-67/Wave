@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyWave — Student Productivity App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>StudyWave</h1>
+      <p>
+        An all-in-one student companion with a study planner, built-in AI helper,
+        focus timer, routine tracker, and royalty-free focus music.
+      </p>
+    </header>
+
+    <main class="grid">
+      <section class="card" id="planner">
+        <h2>Study Planner</h2>
+        <form id="task-form">
+          <input id="task-input" type="text" placeholder="Add a study task..." required />
+          <select id="task-priority">
+            <option value="High">High Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <button type="submit">Add Task</button>
+        </form>
+        <ul id="task-list"></ul>
+      </section>
+
+      <section class="card" id="ai-helper">
+        <h2>AI Study Helper (Local Prompts)</h2>
+        <label for="ai-topic">What are you studying?</label>
+        <input id="ai-topic" type="text" placeholder="e.g. Photosynthesis" />
+        <button id="ai-generate">Generate Help</button>
+        <div id="ai-output" class="output"></div>
+      </section>
+
+      <section class="card" id="timer">
+        <h2>Focus Timer (Pomodoro)</h2>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="start-timer">Start</button>
+          <button id="pause-timer">Pause</button>
+          <button id="reset-timer">Reset</button>
+        </div>
+      </section>
+
+      <section class="card" id="music">
+        <h2>Royalty-Free Focus Music</h2>
+        <p>Lo-fi stream from Pixabay's free media library.</p>
+        <audio controls preload="none">
+          <source
+            src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f57f36f7.mp3?filename=lofi-study-112191.mp3"
+            type="audio/mpeg"
+          />
+          Your browser does not support audio playback.
+        </audio>
+      </section>
+
+      <section class="card" id="routine">
+        <h2>Routine Maintainer</h2>
+        <div class="routine-grid">
+          <label><input type="checkbox" data-routine="morning-review" /> Morning Review</label>
+          <label><input type="checkbox" data-routine="deep-work" /> 2h Deep Work</label>
+          <label><input type="checkbox" data-routine="exercise" /> Exercise / Walk</label>
+          <label><input type="checkbox" data-routine="revision" /> Evening Revision</label>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for students who want structure, focus, and momentum.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
